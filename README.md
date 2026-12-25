@@ -7,8 +7,9 @@ Code that got a video's link with it for years now stops with one of these:
 
 ```
 Error: Call to a member function getPlayabilityStatusReason() on null
-Fatal error: Declaration of YouTube\Browser::setUserAgent(string $agent): void must be compatible with Curl\BrowserClient::setUserAgent($user_agent): void
+YouTube\Exception\VideoNotFoundException
 YouTube\Exception\YouTubeException: Sign in to confirm you're not a bot
+Fatal error: Declaration of YouTube\Browser::setUserAgent(string $agent): void must be compatible with Curl\BrowserClient::setUserAgent($user_agent): void
 ```
 
 Change one line, and the rest of your code stays as it is:
@@ -52,6 +53,21 @@ SUPRSONIC_API_KEY=omk_...
 
 A key comes with 25 free credits, enough for 8 videos, and needs no card:
 [get a key](https://suprsonic.ai/get-api-key?utm_source=packagist&utm_medium=readme).
+
+## What works on a server
+
+On 25 December 2026 we asked for eight public YouTube videos from GitHub's cloud machines, eight machines for each package, with the
+line every guide shows (`getFirstCombinedFormat()`).
+[The runs are public](https://github.com/founden-bot/youtube-downloader-php/actions/workflows/measure.yml):
+
+| Package | Videos that arrived, of 64 | What it said otherwise |
+|---|---|---|
+| `athlon1600/youtube-downloader` 4.0.1, installed fresh | 0 | Fatal error: Declaration of ... must be compatible |
+| The same with `php-curl-client` 1.2 | 0 | `VideoNotFoundException`, or `getPlayabilityStatusReason() on null` |
+| `kclauhk/youtube-downloader` 4.3.13, its copy that is still kept up | 0 | Sign in to confirm you're not a bot |
+| `suprsonic/youtube-downloader` | 64 | |
+
+On a computer at home, yt-dlp is free and still gets most videos: use it there.
 
 ## Laravel
 
