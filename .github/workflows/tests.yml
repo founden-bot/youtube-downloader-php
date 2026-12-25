@@ -21,6 +21,9 @@ jobs:
         with:
           php-version: ${{ matrix.php }}
           coverage: none
+      # Laravel 10, the last one for PHP 8.1, needs a Carbon that Composer blocks by its advisory. Only the tests use it.
+      - if: matrix.php == '8.1'
+        run: composer config audit.block-insecure false
       - run: composer update --no-interaction --no-progress
       - run: composer test
       - run: composer check
