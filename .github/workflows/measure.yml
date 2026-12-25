@@ -1,0 +1,35 @@
+# What athlon1600/youtube-downloader, its copy kclauhk/youtube-downloader and this package bring home on sixteen cloud
+# machines, each with an address of its own.
+name: The PHP libraries, measured
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        library: [athlon1600, kclauhk]
+        machine: [1, 2, 3, 4, 5, 6, 7, 8]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.5"
+          coverage: none
+      - run: composer require --dev ${{ matrix.library }}/youtube-downloader --no-interaction --no-progress
+      # As anybody gets it who installs it today, it ends with PHP's "Declaration of ... must be compatible".
+      - if: matrix.library == 'athlon1600'
+        run: php tests/measure.php || true
+      # With the helper of 2023 it runs.
+      - if: matrix.library == 'athlon1600'
+        run: composer require --dev "athlon1600/php-curl-client:<1.3" -W --no-interaction --no-progress
+      - run: php tests/measure.php
+        env:
+          SUPRSONIC_API_KEY: ${{ matrix.library == 'kclauhk' && secrets.SUPRSONIC_API_KEY || '' }}
