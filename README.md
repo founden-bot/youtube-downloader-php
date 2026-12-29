@@ -127,7 +127,8 @@ answer is tried again for up to 18 hours.
 - `getPlaylistVideos($url)` lists a playlist, a channel or a TikTok account, up to 200 videos.
 - **More sites:** public TikTok, Instagram, Facebook, X and Vimeo links work in the same calls.
 - Cookies, proxies and user agents set on `getBrowser()` are accepted and not used. They are never sent on.
-- Captions, live streams and private videos are not in it.
+- Live streams and private videos are not in it. A video's captions are in
+  [suprsonic/youtube-transcript](https://packagist.org/packages/suprsonic/youtube-transcript).
 
 ## What it costs
 
@@ -140,7 +141,7 @@ answer is tried again for up to 18 hours.
 | The same file again within an hour | nothing |
 | A video that does not arrive | nothing |
 
-500 credits are $9 once, and do not expire: about 166 videos. Monthly plans bring a video to about $0.03
+500 credits are $9 once, valid for 12 months: about 166 videos. Monthly plans bring a video to about $0.03
 ([prices](https://suprsonic.ai/plans?utm_source=packagist&utm_medium=readme)). `$format->getCredits()` says what a file cost.
 
 ## Free where YouTube lets you in
@@ -194,4 +195,4 @@ Try Suprsonic capabilities directly in your browser (25 free credits on signup, 
 - **Zero-login browser playground:** [suprsonic.ai/playground](https://suprsonic.ai/playground?utm_source=github&utm_medium=youtube-downloader-php)
 - **Hosted Video MCP Server (Claude Code, Cursor, Codex, OpenAI Agents):** `https://suprsonic.ai/v1/mcp/video` (full 29-tool server: `https://suprsonic.ai/v1/mcp`)
 - **9-Framework AI Agent Starter Cookbook:** [github.com/founden-bot/suprsonic-mcp-cookbook](https://github.com/founden-bot/suprsonic-mcp-cookbook)
-- **Pricing ($0 on failed downloads):** 25 free credits on email confirmation (no card) at [suprsonic.ai/get-api-key](https://suprsonic.ai/get-api-key?utm_source=github&utm_medium=youtube-downloader-php), non-expiring packs from [$9 Starter Pack (500 credits)](https://suprsonic.ai/get-api-key?buy_pack=starter_500&utm_source=github&utm_medium=youtube-downloader-php), Pro $29/mo (7-day / 300-credit free trial) at [suprsonic.ai/plans](https://suprsonic.ai/plans), or [$290 Pro Annual Pass (24,000 credits)](https://suprsonic.ai/get-api-key?buy_pack=annual_pro_290&utm_source=github&utm_medium=youtube-downloader-php).
+- **Pricing ($0 on failed downloads):** 25 free credits on email confirmation (no card) at [suprsonic.ai/get-api-key](https://suprsonic.ai/get-api-key?utm_source=github&utm_medium=youtube-downloader-php), prepaid packs (valid for 12 months) from [$9 Starter Pack (500 credits)](https://suprsonic.ai/get-api-key?buy_pack=starter_500&utm_source=github&utm_medium=youtube-downloader-php), Pro $29/mo (7-day / 300-credit free trial) at [suprsonic.ai/plans](https://suprsonic.ai/plans), or [$290 Pro Annual Pass (24,000 credits)](https://suprsonic.ai/get-api-key?buy_pack=annual_pro_290&utm_source=github&utm_medium=youtube-downloader-php).

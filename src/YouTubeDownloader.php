@@ -13,7 +13,7 @@ namespace Suprsonic\YouTube;
  */
 class YouTubeDownloader
 {
-    public const VERSION = '0.1.0';
+    public const VERSION = '0.1.1';
 
     /** Best for most uses first: `getFirstCombinedFormat()` is the 720p file. The numbers are YouTube's own. */
     private const SIZES = [720 => 22, 1080 => 37, 480 => 59, 360 => 18];
