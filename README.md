@@ -196,3 +196,13 @@ Try Suprsonic capabilities directly in your browser (25 free credits on signup, 
 - **Hosted Video MCP Server (Claude Code, Cursor, Codex, OpenAI Agents):** `https://suprsonic.ai/v1/mcp/video` (full 29-tool server: `https://suprsonic.ai/v1/mcp`)
 - **9-Framework AI Agent Starter Cookbook:** [github.com/founden-bot/suprsonic-mcp-cookbook](https://github.com/founden-bot/suprsonic-mcp-cookbook)
 - **Pricing ($0 on failed downloads):** 25 free credits on email confirmation (no card) at [suprsonic.ai/get-api-key](https://suprsonic.ai/get-api-key?utm_source=github&utm_medium=youtube-downloader-php), prepaid packs (valid for 12 months) from [$9 Starter Pack (500 credits)](https://suprsonic.ai/get-api-key?buy_pack=starter_500&utm_source=github&utm_medium=youtube-downloader-php), Pro $29/mo (7-day / 300-credit free trial) at [suprsonic.ai/plans](https://suprsonic.ai/plans), or [$290 Pro Annual Pass (24,000 credits)](https://suprsonic.ai/get-api-key?buy_pack=annual_pro_290&utm_source=github&utm_medium=youtube-downloader-php).
+
+## Direct S3 / R2 Delivery, 50 Clips for 3 Credits & Prepaid Packs
+
+- **Direct S3 / Cloudflare R2 / GCS upload (`upload_url`):** Pass any presigned PUT URL to `POST https://suprsonic.ai/v1/video/download` so finished MP4, MP3, or M4A files land straight in your bucket with zero server disk or egress.
+- **Frame-accurate clipping (`start_seconds` / `end_seconds`):** Cut up to **50 clips from one video within 24 hours for 3 credits total** (first clip charges 3 credits for MP4 or 2 for audio; clips 2 to 50 of the same video, quality, and format cost 0 extra credits).
+- **Hosted Video MCP (Claude, Codex, Cursor, ChatGPT):** `https://suprsonic.ai/v1/mcp/video` ([Setup](https://suprsonic.ai/mcp?utm_source=github&utm_medium=readme&utm_campaign=php-video)).
+- **Pricing (25 free credits on signup, failed calls cost 0 credits):**
+  - [Starter Pack ($9 once, 500 credits, valid 12 months)](https://suprsonic.ai/get-api-key?buy_pack=starter_500&utm_source=github&utm_medium=readme&utm_campaign=php-video): ~166 MP4s or 250 audio files
+  - [Builder Pack ($25 once, 2,000 credits, valid 12 months)](https://suprsonic.ai/get-api-key?buy_pack=builder_2000&utm_source=github&utm_medium=readme&utm_campaign=php-video): ~666 MP4s or 1,000 audio files
+  - [Pro Plan ($29/mo, 2,000 credits/mo, 7-day free trial)](https://suprsonic.ai/plans?plan=pro&utm_source=github&utm_medium=readme&utm_campaign=php-video)
